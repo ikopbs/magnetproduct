@@ -133,6 +133,13 @@
 
   ul.ticks { padding-left: 1.2em; margin: 0 0 1em; }
   ul.ticks li { margin-bottom: .5em; }
+  .idea-groups { display: grid; gap: 32px; margin-top: 20px; }
+  .idea-group h4 { font-size: 18px; font-weight: 700; color: var(--blue); margin: 0 0 12px; }
+  .idea-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .idea-grid li { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; }
+  .idea-icon { flex: none; width: 44px; height: 44px; border-radius: 10px; background: #eceefa; color: var(--blue); display: grid; place-items: center; }
+  .idea-grid strong { display: block; font-size: 19px; line-height: 1.3; }
+  .idea-grid li span:not(.idea-icon) { display: block; color: var(--muted); font-size: 18px; line-height: 1.45; margin-top: 4px; }
 
   /* Specs */
   .specs { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 28px; }
@@ -376,16 +383,48 @@
         </figure>
         <figure>
           <img class="screen" src="img/screen-pledge.png" width="800" height="480" loading="lazy"
-               alt="Pledge drive screen with sample numbers, not real WETA figures. Fall pledge drive, WETA. 72% of our goal, with a progress bar. $36,250 of $50,000. 5 days left. On the right, a QR code with weta.org under it. Bottom bar: More screens.">
-          <figcaption><strong>Pledge drive</strong>A station's goal during a drive, with a code to give at weta.org. The numbers are samples, not real WETA figures.</figcaption>
+               alt="Concept pledge drive screen with sample numbers, not real WETA figures. A black badge: Pledge drive, 5 days left. WETA and PBS logos top right. Headline: Help WETA reach its goal. A progress bar. 72% of the goal. Thank you, members! Below, a QR code with Scan to give at weta.org, a divider, and Or tap your phone here, with a phone and contactless symbol at the right edge. Bottom bar: More screens.">
+          <figcaption><strong>Pledge drive (concept)</strong>Concept: give by scanning the code or tapping your phone on the magnet. Scanning the code works today; tapping is still a concept. Sample numbers, not real WETA figures.</figcaption>
         </figure>
       </div>
       <h3 style="margin-top: 48px;">Also on the list</h3>
-      <ul class="ticks">
-        <li><strong>A chime</strong> 5 minutes before a show you asked to be reminded about.</li>
-        <li><strong>Key art in 4 shades of gray,</strong> for a richer picture on the home screen.</li>
-        <li><strong>Faster screen changes</strong> when you turn the wheel.</li>
-      </ul>
+      <div class="idea-groups">
+        <div class="idea-group">
+          <h4>Hear it</h4>
+          <ul class="idea-grid">
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div><strong>“When's it on?” by voice</strong><span>Ask out loud and hear the answer, using the magnet's microphone and speaker.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg></span><div><strong>Read it aloud</strong><span>The screen read out loud, for viewers with low vision.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8l10-5M6 12h4M6 16h4"/><circle cx="16" cy="14" r="2.5"/></svg></span><div><strong>Morning news</strong><span>A news briefing on the speaker, paired with a local public radio station.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg></span><div><strong>A reminder chime</strong><span>5 minutes before a show you asked to be reminded about.</span></div></li>
+          </ul>
+        </div>
+        <div class="idea-group">
+          <h4>In the kitchen</h4>
+          <ul class="idea-grid">
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><div><strong>Cook-along</strong><span>A recipe code and a kitchen timer during cooking shows.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><strong>Family calendar line</strong><span>A short note on screen, like “Grandkids visit Saturday.”</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11h2a2 2 0 0 1 0 4h-2M8 3v3M12 3v3"/></svg></span><div><strong>Cozy pick</strong><span>A show suggestion on cold or damp nights, from the room sensor.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span><div><strong>Flip for weather</strong><span>Turn the magnet over for a full weather screen.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div><strong>Screens by time of day</strong><span>Weather in the morning, tonight's shows from 5 PM.</span></div></li>
+          </ul>
+        </div>
+        <div class="idea-group">
+          <h4>From the station</h4>
+          <ul class="idea-grid">
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><strong>Local events</strong><span>Screenings, member events and community happenings.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></span><div><strong>Passport reminders</strong><span>A code to stream a show you missed.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><div><strong>PBS KIDS bedtime mode</strong><span>A bedtime screen for families with young kids.</span></div></li>
+          </ul>
+        </div>
+        <div class="idea-group">
+          <h4>Screen and app</h4>
+          <ul class="idea-grid">
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1" fill="currentColor" fill-opacity=".25"/><rect x="3" y="13" width="8" height="8" rx="1" fill="currentColor" fill-opacity=".6"/><rect x="13" y="13" width="8" height="8" rx="1" fill="currentColor"/></svg></span><div><strong>Key art in 4 grays</strong><span>A richer picture on the home screen.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><strong>Faster wheel</strong><span>Quicker screen changes when you turn the wheel.</span></div></li>
+            <li><span class="idea-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><strong>In the PBS app</strong><span>What's On as a widget on iPhone and Android.</span></div></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -422,7 +461,7 @@
         </details>
         <details>
           <summary>Does it get software updates?</summary>
-          <div><p>Yes. New versions install over Wi-Fi by themselves, from the station's server. In the prototype, that server is a computer on the same Wi-Fi. This already works on the real magnet: it updated itself from version 1.0 to 1.1.</p><p>If an update doesn't work, the magnet goes back to the version it had. Settings always shows the version, for example "1.1.4 · Up to date".</p></div>
+          <div><p>Yes. New versions install over Wi-Fi by themselves, from the station's server. In the prototype, that server is a computer on the same Wi-Fi. This already works on the real magnet: it updated itself from version 1.0 to 1.1.</p><p>If an update doesn't work, the magnet goes back to the version it had. Settings always shows the version, for example "1.1.6 · Up to date".</p></div>
         </details>
         <details>
           <summary>Do I need an app or an account?</summary>
