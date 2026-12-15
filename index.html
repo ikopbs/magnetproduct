@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Station Magnet</title>
-<meta name="description" content="Station Magnet is an e-paper fridge magnet that shows your PBS station's TV schedule. A PBS Hackdays prototype.">
+<title>What's On</title>
+<meta name="description" content="What's On is an e-paper fridge magnet that shows your PBS station's TV schedule. A PBS Hackdays prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
@@ -165,13 +165,14 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top">Station Magnet <span>A PBS Hackdays prototype</span></a>
+    <a class="brand" href="#top">What's On <span>A PBS Hackdays prototype</span></a>
     <nav aria-label="Sections">
       <ul>
         <li><a href="#how">How it works</a></li>
         <li><a href="#shows">What it shows</a></li>
         <li><a href="#stations">For stations</a></li>
         <li><a href="#specs">Specs</a></li>
+        <li><a href="#next">What's next</a></li>
       </ul>
     </nav>
   </div>
@@ -184,7 +185,7 @@
     <div class="wrap">
       <div class="copy">
         <h1 id="hero-title">What's on PBS tonight?</h1>
-        <p class="lede">Station Magnet is an e-paper fridge magnet that shows your PBS station's TV schedule.</p>
+        <p class="lede">What's On is an e-paper fridge magnet that shows your PBS station's TV schedule.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#stations">For stations</a>
           <a class="btn btn-secondary" href="#shows">See what it shows</a>
@@ -192,7 +193,7 @@
       </div>
       <figure class="hero-photo">
         <img src="img/photo-fridge-tonight.jpg" width="1120" height="700"
-             alt="Station Magnet on a fridge among other magnets. The screen shows key art for In Search of Edgar Allan Poe on the left. Right: TONIGHT. 8 PM. In Search of Edgar Allan Poe. Part 1. 8–9:30 PM. WETA HDTV 26.1. Top right: NOW, sunny, 52°. Bottom bar: What's on now. Press for details. WETA and PBS logos.">
+             alt="The What's On magnet on a fridge among other magnets. The screen shows key art for In Search of Edgar Allan Poe on the left. Right: TONIGHT. 8 PM. In Search of Edgar Allan Poe. Part 1. 8–9:30 PM. WETA HDTV 26.1. Top right: NOW, sunny, 52°. Bottom bar: What's on now. Press for details. WETA and PBS logos.">
       </figure>
     </div>
   </section>
@@ -205,7 +206,7 @@
         <h2 id="problem-title">The TV schedule still lives on the fridge.</h2>
         <p>Many people pin a printed TV schedule to the fridge. That's where the household's plans live.</p>
         <p>But paper goes out of date by midweek. And as stations stop mailing printed program guides, viewers still ask for a schedule they can keep in sight, not a web page.</p>
-        <p>Station Magnet started from a station request to replace printed program guides.</p>
+        <p>What's On started from a station request to replace printed program guides.</p>
       </div>
       <figure class="photo">
         <img src="img/photo-paper-schedule.jpg" width="1200" height="944" loading="lazy"
@@ -243,7 +244,7 @@
 
       <div class="setup-row">
         <img class="screen" src="img/screen-setup.png" width="800" height="480"
-             alt="The magnet's setup screen. A QR code on the left. Right: Let's set up your magnet. 1 Open the camera. 2 Point it at the code. 3 Tap the Wi-Fi prompt. 4 Pick your home Wi-Fi. Bottom: No camera? Join Wi-Fi StationMagnet-Setup.">
+             alt="The magnet's setup screen. A QR code on the left. Right: Let's set up your magnet. 1 Open the camera. 2 Point it at the code. 3 Tap the Wi-Fi prompt. 4 Pick your home Wi-Fi. Bottom: No camera? Join Wi-Fi WhatsOn-Setup.">
         <div>
           <h3>The setup screen</h3>
           <p>The first time it turns on, the magnet shows this code. Scanning it opens a simple page on your phone. After that, the magnet asks for nothing.</p>
@@ -261,8 +262,8 @@
       <div class="gallery">
         <figure>
           <img class="screen" src="img/screen-tonight.png" width="800" height="480" loading="lazy"
-               alt="Tonight screen. Left panel: TONIGHT, 8 PM, WETA HDTV 26.1. Right: We Chose to Go to the Moon. NEW, 8 to 10 PM. Again Sun 1 PM. Bottom bar: What's on now. Press for details.">
-          <figcaption><strong>Tonight</strong>The home screen. One show tonight, its time and channel, and when it airs again. On the magnet, the left side shows the show's key art, as in the photo at the top.</figcaption>
+               alt="Tonight screen. Left: key art for In Search of Edgar Allan Poe, a portrait of Poe with a raven and the moon. Right: TONIGHT. 8 PM. In Search of Edgar Allan Poe. Part 1. 8–9:30 PM. WETA HDTV 26.1. Top right: NOW, sunny, 52°. Bottom bar: What's on now. Press for details. WETA and PBS logos.">
+          <figcaption><strong>Tonight</strong>The home screen. Tonight's pick with its key art, time and channel, plus the weather right now.</figcaption>
         </figure>
         <figure>
           <img class="screen" src="img/screen-on-now.png" width="800" height="480" loading="lazy"
@@ -356,6 +357,33 @@
     </div>
   </section>
 
+  <!-- 7b. What's next -->
+  <section class="white" id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <p class="eyebrow">What's next</p>
+      <h2 id="next-title">Where it could go.</h2>
+      <p>These screens already run on the magnet as demos. They aren't part of the prototype's everyday screens yet.</p>
+      <div class="gallery">
+        <figure>
+          <img class="screen" src="img/screen-weather.png" width="800" height="480" loading="lazy"
+               alt="Weather screen. Arlington. Rain cloud icon, 52°, Chance Light Rain. Three days: Thu rain, 63° and 43°. Fri rain, 50° and 37°. Sat partly sunny, 50° and 38°. Forecast: National Weather Service. Bottom bar: More screens. Demo screen.">
+          <figcaption><strong>Weather</strong>Today and the next three days, from the National Weather Service.</figcaption>
+        </figure>
+        <figure>
+          <img class="screen" src="img/screen-new-this-week.png" width="800" height="480" loading="lazy"
+               alt="New this week screen, WETA HDTV 26.1. Tonight 9 PM: NOVA, Evolution: On the Run. Tonight 10 PM: Secrets of the Dead, Finding America's Fallen. Fri 8 PM: Washington Week With The Atlantic. Fri 9 PM: Great Performances, Romeo & Juliet. Bottom bar: More screens. Demo screen.">
+          <figcaption><strong>New this week</strong>New episodes coming up on the station, so nothing new slips by.</figcaption>
+        </figure>
+      </div>
+      <h3 style="margin-top: 48px;">Also on the list</h3>
+      <ul class="ticks">
+        <li><strong>A chime</strong> 5 minutes before a show you asked to be reminded about.</li>
+        <li><strong>Key art in 4 shades of gray,</strong> for a richer picture on the home screen.</li>
+        <li><strong>Faster screen changes</strong> when you turn the wheel.</li>
+      </ul>
+    </div>
+  </section>
+
 
   <!-- 9. FAQ and contact -->
   <section id="faq" aria-labelledby="faq-title">
@@ -404,7 +432,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Station Magnet is a prototype built for PBS Hackdays, November 2026.</p>
+    <p>What's On is a prototype built for PBS Hackdays, November 2026.</p>
     <p></p>
   </div>
 </footer>
