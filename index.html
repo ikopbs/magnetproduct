@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
   :root {
-    --page: #f4f5f7; --card: #fff; --border: #d5d9e0; --text: #14161a; --muted: #545b68;
+    --page: #f4f5f7; --card: #fff; --border: #d5d9e0; --text: #000525; --muted: #545b68;
     --blue: #2638c4; --blue-dark: #1b2a99; --navy: #000525;
     --font: "PBS Sans", "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
     --wrap: 1180px; --gutter: 20px; --radius: 12px;
@@ -53,7 +53,7 @@
   .white { background: var(--card); }
 
   /* Buttons */
-  .btn { display: inline-block; padding: 13px 22px; border-radius: 8px; font-weight: 700; font-size: 19px; text-decoration: none; border: 2px solid var(--blue); }
+  .btn { display: inline-block; padding: 12px 26px; border-radius: 999px; font-weight: 700; font-size: 19px; text-decoration: none; border: 2px solid var(--blue); }
   .btn-primary { background: var(--blue); color: #fff; }
   .btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
   .btn-secondary { background: #fff; color: var(--blue); }
@@ -61,7 +61,7 @@
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
   /* The magnet: a CSS frame around a real screen image */
-  .magnet { background: #eceef1; border: 1px solid #c3c8d1; border-radius: 22px; padding: 16px 16px 0; box-shadow: 0 18px 40px -18px rgba(20,22,26,.35); }
+  .magnet { background: #eceef1; border: 1px solid #c3c8d1; border-radius: 22px; padding: 16px 16px 0; box-shadow: 0 18px 40px -18px rgba(0,5,37,.35); }
   .magnet img { border-radius: 4px; border: 1px solid #b9bec7; width: 100%; }
   .magnet .chin { display: flex; align-items: center; justify-content: center; height: 56px; font-weight: 700; font-size: 18px; color: var(--muted); }
   .screen { border: 1px solid var(--border); border-radius: 8px; background: #fff; width: 100%; }
@@ -73,14 +73,32 @@
   .ph-photo { aspect-ratio: 4 / 3; display: flex; flex-direction: column; justify-content: center; text-align: center; }
 
   /* Hero */
-  .hero { padding-top: clamp(48px, 7vw, 88px); }
-  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero .tag { font-size: 18px; color: var(--muted); margin-top: 18px; }
-  .hero-photo { margin: 0; }
-  .hero-photo img, .photo img { width: 100%; border-radius: var(--radius); box-shadow: 0 18px 40px -20px rgba(20,22,26,.45); }
-  .hero-photo figcaption, .photo figcaption { margin-top: 12px; font-size: 18px; color: var(--muted); }
+  /* Full-width photo hero: the photo fills the right, navy fades in on the left behind the text */
+  .hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; min-height: clamp(560px, 50vw, 720px); display: flex; align-items: center; padding: 72px 0; }
+  .hero .wrap { width: 100%; }
+  .hero .copy { position: relative; z-index: 2; max-width: 460px; }
+  .hero .lede { color: #e3e6fa; }
+  .hero :focus-visible { outline-color: #fff; }
+  .hero .btn-primary { background: #fff; color: var(--blue); border-color: #fff; }
+  .hero .btn-primary:hover { background: #e6e8f7; border-color: #e6e8f7; color: var(--blue-dark); }
+  .hero .btn-secondary { background: transparent; color: #fff; border-color: #fff; }
+  .hero .btn-secondary:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .hero-photo { position: absolute; top: 0; right: 0; bottom: 0; width: 64%; margin: 0; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+  .hero-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(90deg, var(--navy) 0%, rgba(0,5,37,.88) 10%, rgba(0,5,37,.45) 24%, rgba(0,5,37,0) 42%); }
+  .hero-photo figcaption { position: absolute; right: 16px; bottom: 16px; z-index: 2; max-width: calc(100% - 32px); background: rgba(0,5,37,.85); color: #fff; font-size: 18px; padding: 6px 12px; border-radius: 6px; }
+  .photo img { width: 100%; border-radius: var(--radius); box-shadow: 0 18px 40px -20px rgba(0,5,37,.45); }
+  .photo figcaption { margin-top: 12px; font-size: 18px; color: var(--muted); }
   .photo { margin: 0; }
-  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .hero { display: block; min-height: 0; padding: 48px 0 32px; }
+    .hero-photo { position: relative; width: auto; margin: 32px calc(-1 * var(--gutter)) 0; }
+    .hero-photo img { height: auto; aspect-ratio: 16 / 10; }
+    .hero-photo::before { background: linear-gradient(180deg, var(--navy) 0%, rgba(0,5,37,0) 22%); bottom: auto; height: 62vw; }
+    .hero-photo figcaption { position: static; max-width: none; background: none; padding: 12px var(--gutter) 0; color: #d9dcf5; border-radius: 0; }
+    .hero .copy { max-width: none; }
+  }
 
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
   @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
@@ -164,19 +182,17 @@
   <!-- 1. Hero -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap">
-      <div>
-        <h1 id="hero-title">What's on tonight, right where you'll see it.</h1>
+      <div class="copy">
+        <h1 id="hero-title">What's on PBS tonight?</h1>
         <p class="lede">Station Magnet is an e-paper fridge magnet that shows your PBS station's TV schedule.</p>
         <div class="actions">
           <a class="btn btn-primary" href="#stations">For stations</a>
           <a class="btn btn-secondary" href="#shows">See what it shows</a>
         </div>
-        <p class="tag">Built for PBS Hackdays, November 2026. Shown here with WETA's schedule.</p>
       </div>
       <figure class="hero-photo">
         <img src="img/photo-fridge-tonight.jpg" width="1120" height="700"
              alt="Station Magnet on a fridge among other magnets. The screen shows key art for In Search of Edgar Allan Poe on the left. Right: TONIGHT. 8 PM. In Search of Edgar Allan Poe. Part 1. 8–9:30 PM. WETA HDTV 26.1. Top right: NOW, sunny, 52°. Bottom bar: What's on now. Press for details. WETA and PBS logos.">
-        <figcaption>On a fridge at home, showing tonight's pick from WETA.</figcaption>
       </figure>
     </div>
   </section>
@@ -194,7 +210,6 @@
       <figure class="photo">
         <img src="img/photo-paper-schedule.jpg" width="1200" height="944" loading="lazy"
              alt="A printed TV schedule held to a fridge with a magnet. Program Schedule for Wednesday, Dec 2: a long table of shows from 12:00am to 6:00am, each with a duration and a paragraph of small print.">
-        <figcaption>A printed schedule on a fridge today. It covers one day, starts at midnight, and the descriptions are in small print.</figcaption>
       </figure>
     </div>
   </section>
@@ -232,7 +247,6 @@
         <div>
           <h3>The setup screen</h3>
           <p>The first time it turns on, the magnet shows this code. Scanning it opens a simple page on your phone. After that, the magnet asks for nothing.</p>
-          <div class="ph"><strong>Placeholder: short video</strong>Turning the wheel, pressing, and the reminder screen. Screen recording of the real magnet.</div>
         </div>
       </div>
     </div>
@@ -266,7 +280,6 @@
           <figcaption><strong>Starting now</strong>Ask for a reminder, and the magnet switches to this screen when your show begins.</figcaption>
         </figure>
       </div>
-      <p class="fineprint">These are the magnet's real screens, drawn by its own software at full size (800 × 480). The schedule in them is sample data.</p>
     </div>
   </section>
 
@@ -291,10 +304,9 @@
         </div>
         <div class="card">
           <div class="big" aria-hidden="true">Reminders</div>
-          <p><strong>Never miss a show.</strong> The screen changes to "Starting now" when your show begins. A chime 5 minutes before is <span class="soon">coming next</span>.</p>
+          <p><strong>Never miss a show.</strong> The screen changes to "Starting now" when your show begins. A chime 5 minutes before is coming next.</p>
         </div>
       </div>
-      <p class="fineprint">Messages are written in plain language, for example: "No Wi-Fi right now. Nothing to do — it reconnects by itself."</p>
     </div>
   </section>
 
@@ -315,15 +327,12 @@
         <div class="actions">
           <a class="btn btn-primary" href="#contact">Ask about a pilot</a>
         </div>
-        <p class="fineprint"><span class="ph-inline">Placeholder: pilot sign-up link or contact. The button goes to the contact section for now.</span></p>
       </div>
       <div>
         <figure class="photo">
           <img src="img/photo-pledge-drive.jpg" width="690" height="500" loading="lazy"
                alt="The magnet showing a pledge drive screen. Fall pledge drive, WETA. 72% of our goal, with a progress bar. $36,250 of $50,000, 5 days left. Give at weta.org. Sample numbers. Bottom bar: More screens. Demo screen.">
-          <figcaption>During a pledge drive, the magnet can show your goal. This is a demo screen with sample numbers.</figcaption>
         </figure>
-        <p class="fineprint"><span class="ph-inline">Placeholder: a render of the case with a station logo and a personal line.</span></p>
       </div>
     </div>
   </section>
@@ -335,10 +344,10 @@
       <h2 id="specs-title">What's inside.</h2>
       <table class="specs">
         <caption class="muted" style="caption-side: bottom; text-align: left; padding: 14px 20px;">Prototype specs. They may change before a pilot.</caption>
-        <tr><th scope="row">Size</th><td><span class="ph-inline">To confirm: v2 case 109.9 × 71.8 × 15.9 mm (from the repo, still being test-printed)</span>. The first case was 111.8 × 94.6 × 19.8 mm.</td></tr>
+        <tr><th scope="row">Size</th><td>111.8 × 94.6 × 19.8 mm (first printed case)</td></tr>
         <tr><th scope="row">Screen</th><td>3.97-inch e-paper, 800 × 480 pixels, 4 shades of gray</td></tr>
         <tr><th scope="row">Controls</th><td>A wheel (turn up, turn down, press) and two side buttons</td></tr>
-        <tr><th scope="row">Battery</th><td>1000 mAh rechargeable, charges over USB-C. <span class="ph-inline">Placeholder: battery life</span></td></tr>
+        <tr><th scope="row">Battery</th><td>1000 mAh rechargeable, charges over USB-C</td></tr>
         <tr><th scope="row">Wi-Fi</th><td>2.4 GHz home Wi-Fi, set up from a phone</td></tr>
         <tr><th scope="row">Data it uses</th><td>Your station's TV schedule from PBS, and a weather forecast from the National Weather Service</td></tr>
         <tr><th scope="row">Privacy</th><td>No account. It collects no viewing data.</td></tr>
@@ -388,15 +397,15 @@
       </div>
 
       <h3 id="contact" style="margin-top: 48px;">Contact</h3>
-      <div class="ph" style="max-width: 860px;"><strong>Placeholder: who to contact</strong>Name and email for station staff who want a pilot.</div>
+      <p>Questions? Want to work together? Email <a href="mailto:igabay@pbs.org">igabay@pbs.org</a>.</p>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p>Station Magnet is a prototype built for PBS Hackdays, November 2026. It is not a shipping product.</p>
-    <p>Screen type is Source Sans 3, standing in for PBS Sans.</p>
+    <p>Station Magnet is a prototype built for PBS Hackdays, November 2026.</p>
+    <p></p>
   </div>
 </footer>
 </body>
